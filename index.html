@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROPOSTA COMERCIAL — Implantação Operacional & Catálogo | Bike 21</title>
+    <meta property="og:title" content="PROPOSTA COMERCIAL — Implantação Operacional & Catálogo | Bike 21">
+    <meta property="og:description" content="Sua loja virtual configurada e pronta para vender sem parar a operação das lojas físicas. Pagamentos, transportadoras, catálogo e promoções no ar.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .mobile-only { display: none !important; }
+        .desktop-only { display: block !important; }
+
+        /* Top Actions */
+        .top-actions {
+            gap: 0.4rem;
+            align-items: center;
+        }
+        .btn-xs {
+            height: 2rem;
+            padding: 0 0.7rem;
+            font-size: 0.72rem;
+            font-family: var(--font-mono);
+            border: 1px solid var(--border);
+            color: var(--muted-foreground);
+            background: transparent;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-xs:hover {
+            background: var(--accent);
+            color: var(--foreground);
+        }
+
+        /* Client Brand Header */
+        .client-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-shrink: 0;
+        }
+        .client-brand img {
+            height: 3rem;
+            width: 3rem;
+            object-fit: contain;
+            border-radius: 9999px;
+        }
+        .client-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        .client-brand-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--muted-foreground);
+            letter-spacing: 0.04em;
+        }
+        .client-brand-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--foreground);
+        }
+
+        /* Hero Benefits Grid (2x2) */
+        .benefits-wrap {
+            margin: 1.35rem 0 1.25rem 0;
+        }
+        .benefits-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #4ade80;
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+        .benefit-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.95rem 1rem;
+            background: linear-gradient(145deg, rgba(24, 24, 27, 0.72), rgba(9, 9, 11, 0.85));
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .benefit-icon {
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 6px;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.05rem;
+        }
+        .benefit-body {
+            min-width: 0;
+        }
+        .benefit-body h3 {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--foreground);
+            margin: 0 0 0.25rem 0;
+            line-height: 1.25;
+        }
+        .benefit-body p {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+            margin: 0;
+            line-height: 1.45;
+        }
+        .benefits-actions {
+            margin-top: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+        .benefits-actions-note {
+            font-size: 0.74rem;
+            color: var(--muted-foreground);
+        }
+
+        /* Urgency Callout */
+        .urgency-callout {
+            margin-top: 0.9rem;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            background: rgba(245, 158, 11, 0.06);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            font-size: 0.78rem;
+            color: #fde68a;
+            line-height: 1.45;
+        }
+        .urgency-callout svg {
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+            color: #fbbf24;
+        }
+
+        /* Collapsible Sections & Items */
+        details.section-collapse {
+            width: 100%;
+        }
+        details.section-collapse > summary.section-summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            user-select: none;
+            padding: 0.15rem 0;
+        }
+        details.section-collapse > summary.section-summary::-webkit-details-marker {
+            display: none;
+        }
+        .summary-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            min-width: 0;
+        }
+        .summary-title-group h2 {
+            margin: 0;
+        }
+        .summary-hint {
+            font-size: 0.76rem;
+            color: var(--muted-foreground);
+            line-height: 1.35;
+        }
+        .summary-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+        .summary-count-pill {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 600;
+            color: var(--muted-foreground);
+            background: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 9999px;
+            padding: 0.14rem 0.55rem;
+            white-space: nowrap;
+        }
+        .chevron-box {
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: rgba(24, 24, 27, 0.7);
+            color: var(--muted-foreground);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.2s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        details[open] > summary .chevron-box svg {
+            transform: rotate(180deg);
+        }
+        .chevron-box svg {
+            transition: transform 0.2s ease;
+        }
+        details.section-collapse > summary:hover .chevron-box {
+            color: var(--foreground);
+            border-color: #52525b;
+        }
+        .section-collapse-body {
+            margin-top: 1rem;
+        }
+
+        /* Item-level Accordions (01 & 03) */
+        .accordion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin-top: 0.75rem;
+        }
+        details.item-collapse {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background-color: rgba(24, 24, 27, 0.48);
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        details.item-collapse[open] {
+            background-color: rgba(24, 24, 27, 0.75);
+            border-color: #3f3f46;
+        }
+        details.item-collapse > summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 0.8rem 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            user-select: none;
+        }
+        details.item-collapse > summary::-webkit-details-marker {
+            display: none;
+        }
+        .item-summary-left {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            min-width: 0;
+            flex: 1;
+        }
+        .item-summary-titles {
+            display: flex;
+            flex-direction: column;
+            gap: 0.12rem;
+            min-width: 0;
+        }
+        .item-summary-titles h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--foreground);
+            margin: 0;
+            line-height: 1.3;
+        }
+        .item-summary-sub {
+            font-size: 0.72rem;
+            color: var(--muted-foreground);
+            line-height: 1.3;
+        }
+        .item-collapse-body {
+            padding: 0 0.95rem 0.9rem 3.15rem;
+            font-size: 0.78rem;
+            color: #d4d4d8;
+            line-height: 1.5;
+            border-top: 1px solid rgba(39, 39, 42, 0.6);
+            padding-top: 0.75rem;
+        }
+        .item-collapse-body p {
+            margin: 0;
+            color: #d4d4d8;
+            font-size: 0.78rem;
+        }
+
+        /* Risk Box Collapsible */
+        #complexidade {
+            background: radial-gradient(circle at top right, rgba(239, 68, 68, 0.06) 0%, rgba(24, 24, 27, 0.45) 40%, rgba(9, 9, 11, 0) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            border-radius: calc(var(--radius) * 1.5);
+            padding: 1.35rem 1.4rem;
+            margin-top: 1.25rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 24px -6px rgba(0, 0, 0, 0.5);
+        }
+        .risk-checklist {
+            list-style: none;
+            padding: 0;
+            margin: 0.6rem 0 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .risk-checklist li {
+            font-size: 0.78rem;
+            color: #e4e4e7;
+            line-height: 1.45;
+            padding-left: 0.85rem;
+            position: relative;
+        }
+        .risk-checklist li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #f87171;
+            font-weight: 800;
+        }
+
+        /* Mobile Module Cards for Cronograma */
+        .mobile-module-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.85rem;
+            background-color: var(--card);
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-bottom: 0.65rem;
+            box-sizing: border-box;
+        }
+        .mobile-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .mobile-card-header h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin: 0;
+            color: var(--foreground);
+        }
+        .mobile-module-card p {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Pricing cards — 2 opções lado a lado */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .plan-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            background-color: rgba(24, 24, 27, 0.55);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .plan-card.plan-featured {
+            border: 1.5px solid rgba(34, 197, 94, 0.5);
+            background: radial-gradient(circle at top right, rgba(34, 197, 94, 0.1), rgba(24, 24, 27, 0.7) 55%);
+        }
+        .plan-badge {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            border-radius: 9999px;
+            padding: 0.2rem 0.65rem;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            margin-bottom: 0.65rem;
+        }
+        .plan-badge-green {
+            background: rgba(34, 197, 94, 0.14);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+        }
+        .plan-badge-neutral {
+            background: var(--muted);
+            color: var(--foreground);
+            border: 1px solid var(--border);
+        }
+        .price-main-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+        .price-main-val {
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+        .price-main-suffix {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--muted-foreground);
+        }
+        .plan-note {
+            margin-top: 0.65rem;
+            font-size: 0.76rem;
+            color: var(--muted-foreground);
+            line-height: 1.45;
+        }
+        .plan-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            margin-top: 0.9rem;
+            padding-top: 0.75rem;
+            border-top: 1px dashed var(--border);
+            font-size: 0.78rem;
+        }
+        .plan-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.75rem;
+        }
+        .plan-line span:first-child {
+            color: var(--muted-foreground);
+        }
+        .plan-line strong {
+            color: var(--foreground);
+            white-space: nowrap;
+            flex-shrink: 0;
+            font-family: var(--font-mono);
+        }
+
+        .scope-included-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem 1.25rem;
+        }
+        .scope-included-grid .calc-option {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .desktop-only { display: none !important; }
+            .mobile-only { display: block !important; }
+            .benefits-grid { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .scope-included-grid { grid-template-columns: 1fr; }
+            .item-collapse-body { padding-left: 0.95rem; }
+            body { padding-bottom: 4.25rem; }
+        }
+        @media (max-width: 600px) {
+            header {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 0.75rem !important;
+                padding: 1rem 0 !important;
+            }
+            .profile-header {
+                align-items: center !important;
+                gap: 0.75rem !important;
+                max-width: calc(100% - 85px) !important;
+            }
+            .profile-avatar {
+                width: 2.75rem !important;
+                height: 2.75rem !important;
+                flex-shrink: 0;
+            }
+            .profile-name { font-size: 0.88rem !important; }
+            .profile-specialties { font-size: 0.65rem !important; line-height: 1.25 !important; }
+            .client-brand-text { display: none; }
+            .client-brand img { height: 2.35rem; width: 2.35rem; }
+            .summary-count-pill { display: none; }
+        }
+        @media print {
+            .desktop-only { display: block !important; }
+            .mobile-only { display: none !important; }
+            .mobile-dock { display: none !important; }
+            .chevron-box, .summary-count-pill { display: none !important; }
+            body { padding-bottom: 0 !important; }
+            .benefit-card, .plan-card, .cond-item, .step-item, details.item-collapse {
+                background: #fafafa !important;
+                border-color: #d4d4d8 !important;
+            }
+            .benefit-icon {
+                background: #f0fdf4 !important;
+                border-color: #16a34a !important;
+                color: #15803d !important;
+            }
+            .benefit-body h3, details.item-collapse h4 { color: #18181b !important; }
+            .benefit-body p, .item-collapse-body, .item-collapse-body p { color: #27272a !important; }
+            .plan-card.plan-featured {
+                background: #f0fdf4 !important;
+                border-color: #16a34a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .urgency-callout {
+                background: #fffbeb !important;
+                border-color: #f59e0b !important;
+                color: #78350f !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .price-green { color: #15803d !important; }
+            .plan-badge-green { color: #15803d !important; border-color: #16a34a !important; }
+            #complexidade {
+                background: #fef2f2 !important;
+                border-color: #fca5a5 !important;
+                box-shadow: none !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            #complexidade .step-item {
+                background: #ffffff !important;
+                border-color: #f87171 !important;
+            }
+            #complexidade h4 { color: #991b1b !important; }
+            #complexidade p, .risk-checklist li { color: #27272a !important; }
+        }
+    </style>
+</head>
+<body class="dark">
+
+    <div class="container animate-fade-in">
+        <!-- Top Actions -->
+        <div class="top-actions">
+            <button type="button" class="btn-xs" id="toggle-all-btn">Expandir tudo</button>
+            <button class="btn btn-ghost" id="print-top-btn" title="Imprimir / Salvar PDF" aria-label="Imprimir">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8" rx="1"></rect>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Header -->
+        <header style="justify-content: space-between; gap: 1rem;">
+            <div class="profile-header">
+                <img src="./avatar.png" alt="Jônathas Quintanilha (Garré)" class="profile-avatar">
+                <div class="profile-info">
+                    <div class="profile-name">Jônathas Quintanilha (Garré)</div>
+                    <div class="profile-specialties">Desenvolvedor de Sistemas | IA, RAG & LLMs | Automações | +15 anos de experiência</div>
+                </div>
+            </div>
+            <div class="client-brand">
+                <img src="./logo_cliente.png" alt="Logo Bike 21">
+                <div class="client-brand-text">
+                    <span class="client-brand-label">Cliente</span>
+                    <span class="client-brand-name">Bike 21</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Document Hero -->
+        <div class="doc-hero">
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+                <span class="badge">Proposta Comercial</span>
+                <span class="badge" style="background-color: rgba(59, 130, 246, 0.1); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3);">Implantação Operacional & Catálogo</span>
+            </div>
+            <h1>Sua Loja Virtual Pronta para Vender — Sem Parar Suas Lojas</h1>
+            <p class="lead">Em dezembro, desviar a equipe das lojas físicas para configurar Mercado Pago, validar Melhor Envio, negociar frete de bikes e cadastrar produtos atrasa o lançamento e custa vendas. <strong>Você não precisa resolver isso sozinha:</strong> eu assumo toda a operação pesada para entregar o e-commerce no ar — só para vocês anunciarem e venderem.</p>
+
+            <!-- Benefícios Diretos logo no Início -->
+            <div class="benefits-wrap">
+                <div class="benefits-eyebrow">Por que contratar esta execução agora</div>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <span class="benefit-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20 6L9 17l-5-5"/></svg>
+                        </span>
+                        <div class="benefit-body">
+                            <h3>Equipe 100% livre</h3>
+                            <p>As lojas físicas seguem focadas no atendimento sem parar para configurar painéis.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-card">
+                        <span class="benefit-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </span>
+                        <div class="benefit-body">
+                            <h3>Evitar prejuízo com site travado</h3>
+                            <p>Elimina o atraso entre ter a loja pronta e começar a faturar online.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-card">
+                        <span class="benefit-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </span>
+                        <div class="benefit-body">
+                            <h3>Evitar erros na largada</h3>
+                            <p>PIX, checkout e frete de bicicletas já vão configurados e testados com transportadoras.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-card">
+                        <span class="benefit-icon">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </span>
+                        <div class="benefit-body">
+                            <h3>Pronto para vender</h3>
+                            <p>Pagamentos, envio, dados das lojas, catálogo e promoções no ar para vocês só anunciarem.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="benefits-actions">
+                    <span class="benefits-actions-note">Quer ir direto aos valores e condições?</span>
+                    <a href="#investimento" class="btn btn-primary" style="height: 2.15rem; font-size: 0.8rem;">
+                        Ver investimento
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <span class="meta-label">Cliente</span>
+                    <span class="meta-val">Bike 21</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Prazo Estimado</span>
+                    <span class="meta-val">A partir de ~8 dias úteis</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Emissão</span>
+                    <span class="meta-val">02/12/2026 (v1.0)</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Validade</span>
+                    <span class="meta-val" style="color: #fbbf24; font-weight: 700;">1 dia (24 horas)</span>
+                </div>
+            </div>
+
+            <div class="urgency-callout">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span><strong>Validade de 1 dia:</strong> A aprovação imediata assegura a reserva da agenda para início ainda hoje — com execução estimada a partir de aproximadamente 8 dias úteis, planejada para deixar a loja pronta para o Natal.</span>
+            </div>
+        </div>
+
+        <!-- 1. Módulos & Entregáveis -->
+        <section id="escopo">
+            <details class="section-collapse" open>
+                <summary class="section-summary">
+                    <div class="summary-title-group">
+                        <h2><span>01.</span> Frentes & Entregáveis da Operação</h2>
+                        <span class="summary-hint">Clique em qualquer item abaixo para abrir o detalhamento técnico de cada entrega.</span>
+                    </div>
+                    <div class="summary-right">
+                        <span class="summary-count-pill">5 frentes</span>
+                        <span class="chevron-box">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </div>
+                </summary>
+
+                <div class="section-collapse-body">
+                    <div class="accordion-list">
+                        <details class="item-collapse">
+                            <summary>
+                                <div class="item-summary-left">
+                                    <span class="step-num">1</span>
+                                    <div class="item-summary-titles">
+                                        <h4>Setup Completo Mercado Pago (PIX & Cartão)</h4>
+                                        <span class="item-summary-sub">Chave PIX ativa, parcelamento sem juros, desconto único e conexão autorizada</span>
+                                    </div>
+                                </div>
+                                <span class="chevron-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                            </summary>
+                            <div class="item-collapse-body">
+                                <p>Conferência de validação cadastral (CNPJ), checagem/ativação da chave PIX obrigatória para geração de QR Code no checkout transparente, configuração das parcelas sem juros e parcela mínima, nome curto na fatura (ex: <code>BIKE 21 RIO</code>), aplicação da regra única de desconto PIX no painel <strong>Glossário</strong> (sem duplicidade no plugin) e vínculo OAuth com o WooCommerce.</p>
+                            </div>
+                        </details>
+
+                        <details class="item-collapse">
+                            <summary>
+                                <div class="item-summary-left">
+                                    <span class="step-num">2</span>
+                                    <div class="item-summary-titles">
+                                        <h4>Melhor Envio & Testes com Transportadoras</h4>
+                                        <span class="item-summary-sub">Conta validada, Jadlog e Azul Cargo para caixas de bike (&gt; 100 cm) + Correios</span>
+                                    </div>
+                                </div>
+                                <span class="chevron-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                            </summary>
+                            <div class="item-collapse-body">
+                                <p>Abertura/validação da conta no Melhor Envio v3.0.8 (cadastro inicial + loja CNPJ, Razão Social, IE e endereço principal de coleta/postagem), integração ao site, habilitação e contato/testes práticos com transportadoras privadas (<strong>Jadlog</strong> e <strong>Azul Cargo Express</strong>) que aceitam caixas acima de 100 cm para bicicletas completas, além de Correios para peças e vestuário.</p>
+                            </div>
+                        </details>
+
+                        <details class="item-collapse">
+                            <summary>
+                                <div class="item-summary-left">
+                                    <span class="step-num">3</span>
+                                    <div class="item-summary-titles">
+                                        <h4>Frete Grátis, Retirada & Dados Oficiais no Glossário</h4>
+                                        <span class="item-summary-sub">CEP de origem, regras de envio, 3 unidades RJ e rodapé/WhatsApp atualizados</span>
+                                    </div>
+                                </div>
+                                <span class="chevron-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                            </summary>
+                            <div class="item-collapse-body">
+                                <p>Parametrização do CEP exato de postagem/coleta, configuração do valor mínimo de Frete Grátis (ex: R$ 1.000,00 ou regra definida pela loja), habilitação da Retirada na Loja Física (Tijuca, Ilha do Governador e Grajaú) e atualização oficial no painel <strong>Glossário</strong> (CNPJ, Razão Social, endereços, políticas e WhatsApp principal de vendas).</p>
+                            </div>
+                        </details>
+
+                        <details class="item-collapse">
+                            <summary>
+                                <div class="item-summary-left">
+                                    <span class="step-num">4</span>
+                                    <div class="item-summary-titles">
+                                        <h4>Estruturação & Carga Automatizada do Catálogo</h4>
+                                        <span class="item-summary-sub">Fotos otimizadas em .webp, variações, atributos de filtro e cubagem de frete</span>
+                                    </div>
+                                </div>
+                                <span class="chevron-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                            </summary>
+                            <div class="item-collapse-body">
+                                <p>Pipeline automatizado de padronização cadastral para a linha prioritária de lançamento: conversão de imagens em lote para <code>.webp</code> leve, cadastro de produtos simples e variáveis (tamanhos de quadro/vestuário e cores), preenchimento de atributos técnicos para os filtros da loja (<code>Marca</code>, <code>Aro</code>, <code>Material</code>, <code>Velocidades</code>, <code>Suspensão</code>, <code>Gênero</code>) e medidas/peso da caixa embalada na aba Entrega.</p>
+                            </div>
+                        </details>
+
+                        <details class="item-collapse">
+                            <summary>
+                                <div class="item-summary-left">
+                                    <span class="step-num">5</span>
+                                    <div class="item-summary-titles">
+                                        <h4>Promoções, Cupons & Preparação para o Natal</h4>
+                                        <span class="item-summary-sub">Ofertas com % OFF, cupons, banners no slider e pedidos reais de validação</span>
+                                    </div>
+                                </div>
+                                <span class="chevron-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                            </summary>
+                            <div class="item-collapse-body">
+                                <p>Organização dos preços promocionais com selos automáticos de <code>% OFF</code>, criação de cupons de desconto, seleção dos produtos em destaque na Home, ajuste de campanha no banner principal (<strong>Smart Slider 3</strong>) e bateria final com pedidos reais teste (PIX e Cartão) validando baixa de estoque, e-mails e rastreamento em <code>/rastreio/</code>.</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- 2. Complexidade Técnica & Prevenção de Riscos -->
+        <section id="complexidade">
+            <details class="section-collapse">
+                <summary class="section-summary">
+                    <div class="summary-title-group">
+                        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                            <h2 style="margin: 0;"><span>02.</span> Prevenção de Riscos & Dependências</h2>
+                            <span class="badge" style="margin: 0; background: rgba(239, 68, 68, 0.12); color: #f87171; border-color: rgba(239, 68, 68, 0.35); font-size: 0.65rem; font-weight: 700; text-transform: uppercase;">Zona Crítica</span>
+                        </div>
+                        <span class="summary-hint">Os 3 pontos que evitam erro de PIX, frete travado para bikes e exigências rápidas de segurança.</span>
+                    </div>
+                    <div class="summary-right">
+                        <span class="summary-count-pill" style="color: #fca5a5; border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.1);">3 pontos</span>
+                        <span class="chevron-box" style="border-color: rgba(239,68,68,0.35); color: #fca5a5;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </div>
+                </summary>
+
+                <div class="section-collapse-body">
+                    <div class="step-list" style="margin: 0;">
+                        <div class="step-item" style="border: 1px solid rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.05); border-left: 3px solid #ef4444; border-radius: var(--radius); padding: 1rem;">
+                            <span class="step-num" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border-color: rgba(239, 68, 68, 0.5); font-weight: 800;">!</span>
+                            <div class="step-content" style="width: 100%;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.3rem;">
+                                    <h4 style="color: #fca5a5; font-weight: 700; margin-bottom: 0;">Proteção Operacional do Go-Live</h4>
+                                    <span class="badge" style="margin: 0; background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); font-size: 0.62rem; font-weight: 700;">PRIORIDADE ALTA</span>
+                                </div>
+                                <ul class="risk-checklist">
+                                    <li><strong>Falha silenciosa no PIX / Desconto duplo:</strong> Sem chave PIX cadastrada no app do Mercado Pago, o checkout não gera QR Code; se configurado nos dois painéis, o cliente recebe desconto dobrado automático.</li>
+                                    <li><strong>Frete bloqueado para bicicletas:</strong> Caixas de bikes completas superam o limite de 100 cm dos Correios — sem transportadora privada habilitada e cubagem preenchida item a item, o carrinho falha ao cotar envio.</li>
+                                    <li><strong>Participação mínima de 2 minutos da Bike 21:</strong> Por exigência antifraude dos gateways, a equipe precisa apenas aprovar os códigos de segurança no celular (2FA) e a selfie/documento do Melhor Envio em chamada rápida guiada no Dia 1, além de enviar a listagem base inicial dos produtos.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- 3. Fluxo Operacional -->
+        <section id="operacoes">
+            <details class="section-collapse" open>
+                <summary class="section-summary">
+                    <div class="summary-title-group">
+                        <h2><span>03.</span> Fluxo Operacional de Implantação</h2>
+                        <span class="summary-hint">Do alinhamento rápido inicial até a loja validada com pedido teste no ar.</span>
+                    </div>
+                    <div class="summary-right">
+                        <span class="summary-count-pill">4 etapas</span>
+                        <span class="chevron-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                    </div>
+                </summary>
+
+                <div class="section-collapse-body">
+                    <div class="accordion-list">
+                        <details class="item-collapse">
+                            <summary>
+                                <div class="item-summary-left">
+                                    <span class="step-num">1</span>
+                                    <div class="item-summary-titles">
+                                        <h4>Alinhamento Express, Autorizações & Listagem Base</h4>
+                                        <span class="item-summary-sub">Chamada guiada rápida para códigos 2FA/KYC, regras comerciais e lista inicial</span>
+                                    </div>
+                                </div>
+                                <span class="chevron-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                            </summary>
+                            <div class="item-collapse-body">
+                                <p>Chamada curta guiada para confirmar as regras comerciais (parcelas sem juros, desconto PIX, CEP de origem, frete grátis, WhatsApp e dados oficiais), aprovar os códigos 2FA/KYC de Mercado Pago e Melhor Envio e receber a listagem base de produtos/preços de lançamento.</p>
+                            </div>
+                        </details>
+
+                        <details class="item-collapse">
+                            <summary>
+                                <div class="item-summary-left">
+                                    <span class="step-num">2</span>
+                                    <div class="item-summary-titles">
+                                        <h4>Homologação Financeira, Transportadoras & Glossário</h4>
+                                        <span class="item-summary-sub">Checkout transparente, Jadlog/Azul Cargo/Correios e dados das 3 lojas</span>
+                                    </div>
+                                </div>
+                                <span class="chevron-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                            </summary>
+                            <div class="item-collapse-body">
+                                <p>Integração e validação do checkout transparente do Mercado Pago, configuração de zonas/regras de envio no WooCommerce, contato e testes práticos com Jadlog, Azul Cargo e Correios no Melhor Envio e atualização dos dados oficiais das 3 lojas no painel Glossário.</p>
+                            </div>
+                        </details>
+
+                        <details class="item-collapse">
+                            <summary>
+                                <div class="item-summary-left">
+                                    <span class="step-num">3</span>
+                                    <div class="item-summary-titles">
+                                        <h4>Pipeline Automatizado de Catalogação & Cubagem</h4>
+                                        <span class="item-summary-sub">Fotos .webp em lote, variações, atributos de filtro e medidas de caixa</span>
+                                    </div>
+                                </div>
+                                <span class="chevron-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                            </summary>
+                            <div class="item-collapse-body">
+                                <p>Tratamento em lote de fotos para <code>.webp</code> rápido, estruturação técnica de títulos, descrições, variações (tamanhos e cores), preenchimento dos atributos de filtro da vitrine e medidas/pesos de embalagem em cada produto.</p>
+                            </div>
+                        </details>
+
+                        <details class="item-collapse">
+                            <summary>
+                                <div class="item-summary-left">
+                                    <span class="step-num">4</span>
+                                    <div class="item-summary-titles">
+                                        <h4>Promoções, Testes Reais de Compra & Go-Live</h4>
+                                        <span class="item-summary-sub">Campanhas, cupons, banners e pedidos reais validados ponta a ponta</span>
+                                    </div>
+                                </div>
+                                <span class="chevron-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                            </summary>
+                            <div class="item-collapse-body">
+                                <p>Configuração de campanhas promocionais, cupons, destaques da Home e banners no Smart Slider 3, seguida de pedidos reais teste via PIX e Cartão confirmando pagamento, estoque, e-mails e rastreamento para liberação imediata de anúncios e vendas.</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- 4. Ecossistema & Ferramentas -->
+        <section id="tecnologias">
+            <details class="section-collapse">
+                <summary class="section-summary">
+                    <div class="summary-title-group">
+                        <h2><span>04.</span> Ecossistema & Ferramentas da Operação</h2>
+                        <span class="summary-hint">WordPress, WooCommerce, Mercado Pago, Melhor Envio v3.0.8, Elementor e automações.</span>
+                    </div>
+                    <div class="summary-right">
+                        <span class="summary-count-pill">7 tecnologias</span>
+                        <span class="chevron-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                    </div>
+                </summary>
+
+                <div class="section-collapse-body">
+                    <div class="tech-pills" style="margin-top: 0;">
+                        <span class="tech-badge">WordPress + WooCommerce</span>
+                        <span class="tech-badge">Mercado Pago (PIX & Cartão)</span>
+                        <span class="tech-badge">Melhor Envio v3.0.8</span>
+                        <span class="tech-badge">Jadlog / Azul Cargo / Correios</span>
+                        <span class="tech-badge">Painel Central Glossário & Elementor</span>
+                        <span class="tech-badge">Smart Slider 3 (Banners Natal)</span>
+                        <span class="tech-badge">Pipeline Automatizado & WebP</span>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- 5. Etapas & Cronograma -->
+        <section id="cronograma">
+            <details class="section-collapse">
+                <summary class="section-summary">
+                    <div class="summary-title-group">
+                        <h2><span>05.</span> Etapas & Cronograma Estimado</h2>
+                        <span class="summary-hint">4 etapas contínuas • Prazo estimado a partir de aproximadamente 8 dias úteis.</span>
+                    </div>
+                    <div class="summary-right">
+                        <span class="summary-count-pill">~8+ dias úteis</span>
+                        <span class="chevron-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                    </div>
+                </summary>
+
+                <div class="section-collapse-body">
+                    <div class="table-wrapper desktop-only" style="margin-top: 0;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Etapa</th>
+                                    <th>Atividade Principal</th>
+                                    <th style="width: 22%">Referência</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-weight: 600;">1. Kickoff, Acessos & Regras</td>
+                                    <td>Coleta express de definições comerciais, aprovações 2FA/KYC de contas e recebimento da listagem base inicial de produtos.</td>
+                                    <td>~1 dia útil</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">2. Pagamentos, Frete & Transportadoras</td>
+                                    <td>Configuração Mercado Pago + Melhor Envio, testes com Jadlog/Azul Cargo/Correios e preenchimento do painel Glossário.</td>
+                                    <td>~2 dias úteis</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">3. Estruturação & Carga do Catálogo</td>
+                                    <td>Padronização automatizada de produtos, variações, imagens otimizadas em <code>.webp</code>, atributos de filtro e cubagem logística.</td>
+                                    <td>~3 dias úteis</td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: 600;">4. Promoções, Testes Reais & Go-Live</td>
+                                    <td>Campanhas e cupons, ajustes de banner, bateria de compras teste reais (PIX/Cartão) e entrega pronta para vender antes do Natal.</td>
+                                    <td>~2 dias úteis</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Mobile Cards for Cronograma -->
+                    <div class="mobile-only" style="margin-top: 0;">
+                        <div class="mobile-module-card">
+                            <div class="mobile-card-header">
+                                <span class="step-num">1</span>
+                                <h4>Kickoff, Acessos & Regras — ~1 dia útil</h4>
+                            </div>
+                            <p>Definições comerciais, autorizações 2FA/KYC guiadas e recebimento da listagem base inicial.</p>
+                        </div>
+                        <div class="mobile-module-card">
+                            <div class="mobile-card-header">
+                                <span class="step-num">2</span>
+                                <h4>Pagamentos, Frete & Transportadoras — ~2 dias úteis</h4>
+                            </div>
+                            <p>Setup Mercado Pago e Melhor Envio, testes com Jadlog/Azul Cargo e atualização oficial no Glossário.</p>
+                        </div>
+                        <div class="mobile-module-card">
+                            <div class="mobile-card-header">
+                                <span class="step-num">3</span>
+                                <h4>Estruturação & Carga do Catálogo — ~3 dias úteis</h4>
+                            </div>
+                            <p>Carga automatizada dos produtos, variações, fotos <code>.webp</code>, atributos de busca e dimensões de envio.</p>
+                        </div>
+                        <div class="mobile-module-card">
+                            <div class="mobile-card-header">
+                                <span class="step-num">4</span>
+                                <h4>Promoções, Testes & Go-Live — ~2 dias úteis</h4>
+                            </div>
+                            <p>Ofertas e banners, pedidos reais teste (PIX/Cartão) e entrega da loja pronta para anunciar antes do Natal.</p>
+                        </div>
+                    </div>
+
+                    <p class="text-muted" style="font-size: 0.8rem; text-align: right; margin-top: 0.5rem; margin-bottom: 0;">Prazo estimado a partir de aproximadamente <strong>8 dias úteis</strong>, estruturado para deixar a loja pronta para o Natal.</p>
+                </div>
+            </details>
+        </section>
+
+        <!-- 6. Investimento -->
+        <section id="investimento">
+            <h2><span>06.</span> Investimento</h2>
+
+            <div class="pricing-grid">
+                <!-- Opção 1: À Vista no Início -->
+                <div class="plan-card plan-featured">
+                    <div>
+                        <span class="plan-badge plan-badge-green">Opção 1 • À Vista (No Início)</span>
+                        <div class="price-main-row">
+                            <span class="price-main-val price-green" style="color: #22c55e;">R$ 2.480,00</span>
+                            <span class="price-main-suffix" style="color: #4ade80;">à vista</span>
+                        </div>
+                        <p class="plan-note">Pagamento integral via PIX na aprovação da proposta para início imediato da implantação.</p>
+
+                        <div class="plan-breakdown">
+                            <div class="plan-line">
+                                <span>• Forma de pagamento:</span>
+                                <strong>PIX (100% no início)</strong>
+                            </div>
+                            <div class="plan-line">
+                                <span>• Prazo estimado:</span>
+                                <strong>A partir de ~8 dias úteis</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%;" id="btn-approve-avista">APROVAR À VISTA (R$ 2.480)</button>
+                </div>
+
+                <!-- Opção 2: Cartão até 18x -->
+                <div class="plan-card">
+                    <div>
+                        <span class="plan-badge plan-badge-neutral">Opção 2 • Cartão de Crédito</span>
+                        <div class="price-main-row">
+                            <span class="price-main-val" style="color: var(--foreground);">R$ 2.631,03</span>
+                            <span class="price-main-suffix">em até 18x</span>
+                        </div>
+                        <p class="plan-note">Pagamento prévio integral via link de cartão de crédito no aceite, podendo parcelar em <strong>até 18x com juros do cartão</strong>.</p>
+
+                        <div class="plan-breakdown">
+                            <div class="plan-line">
+                                <span>• Forma de pagamento:</span>
+                                <strong>Cartão até 18x c/ juros</strong>
+                            </div>
+                            <div class="plan-line">
+                                <span>• Prazo estimado:</span>
+                                <strong>A partir de ~8 dias úteis</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-outline" style="width: 100%;" id="btn-approve-cartao">APROVAR NO CARTÃO (R$ 2.631,03)</button>
+                </div>
+            </div>
+
+            <details class="item-collapse">
+                <summary>
+                    <div class="item-summary-left">
+                        <span class="step-num" style="color: #4ade80; border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.12);">✓</span>
+                        <div class="item-summary-titles">
+                            <h4>Resumo do Escopo Incluso nas Duas Opções</h4>
+                            <span class="item-summary-sub">Confira tudo que está coberto pelo pacote fechado</span>
+                        </div>
+                    </div>
+                    <span class="chevron-box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                </summary>
+                <div class="item-collapse-body" style="padding-left: 0.95rem;">
+                    <div class="scope-included-grid">
+                        <div class="calc-option" style="cursor: default;">
+                            <input type="checkbox" checked disabled>
+                            <span>Cadastros & Integrações (Mercado Pago + Melhor Envio)<br><span class="text-muted" style="font-size: 0.7rem;">Checkout transparente, PIX, parcelamento e conexão logística completa.</span></span>
+                        </div>
+                        <div class="calc-option" style="cursor: default;">
+                            <input type="checkbox" checked disabled>
+                            <span>Homologação & Testes com Transportadoras<br><span class="text-muted" style="font-size: 0.7rem;">Jadlog, Azul Cargo (volumes &gt; 100 cm) e Correios validados no carrinho.</span></span>
+                        </div>
+                        <div class="calc-option" style="cursor: default;">
+                            <input type="checkbox" checked disabled>
+                            <span>Estruturação do Catálogo Inicial + Imagens WebP<br><span class="text-muted" style="font-size: 0.7rem;">Variações, atributos de filtro, preços promocionais e cubagem de frete.</span></span>
+                        </div>
+                        <div class="calc-option" style="cursor: default;">
+                            <input type="checkbox" checked disabled>
+                            <span>Campanhas, Cupons & Validação Final de Natal<br><span class="text-muted" style="font-size: 0.7rem;">Banners no Smart Slider 3, pedidos teste reais e loja pronta para vender.</span></span>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- 7. Condições Gerais -->
+        <section id="condicoes">
+            <details class="section-collapse">
+                <summary class="section-summary">
+                    <div class="summary-title-group">
+                        <h2><span>07.</span> Condições Gerais</h2>
+                        <span class="summary-hint">Pagamento prévio (PIX ou Cartão 18x), validade de 1 dia, catálogo base e titularidade.</span>
+                    </div>
+                    <div class="summary-right">
+                        <span class="summary-count-pill">4 cláusulas</span>
+                        <span class="chevron-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span>
+                    </div>
+                </summary>
+
+                <div class="section-collapse-body">
+                    <div class="cond-list">
+                        <div class="cond-item">
+                            <h4>Forma de Pagamento</h4>
+                            <p>• <strong>À Vista (no início):</strong> R$ 2.480,00 via PIX.<br>• <strong>Cartão de Crédito (no início):</strong> R$ 2.631,03 em até 18x com juros do cartão.</p>
+                        </div>
+                        <div class="cond-item" style="border: 1.5px solid rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.05);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem;">
+                                <h4 style="margin-bottom: 0; color: #fbbf24;">Prazo & Validade</h4>
+                                <span style="font-size: 0.65rem; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); padding: 0.1rem 0.45rem; border-radius: 9999px; font-weight: 700; text-transform: uppercase;">1 Dia</span>
+                            </div>
+                            <p>Proposta válida por <strong>1 dia</strong> (24 horas). Prazo estimado a partir de aproximadamente <strong>8 dias úteis</strong> a contar da aprovação, pagamento inicial e validação dos acessos, planejado para entrega antes do Natal.</p>
+                        </div>
+                        <div class="cond-item">
+                            <h4>Catálogo Inicial & Autorizações</h4>
+                            <p>Contempla a estruturação da linha prioritária de lançamento definida na abertura a partir da listagem base da loja (expansões massivas futuras à parte), mediante rápida validação 2FA/KYC pela equipe quando solicitada.</p>
+                        </div>
+                        <div class="cond-item">
+                            <h4>Titularidade & Operação</h4>
+                            <p>Todas as contas, cadastros, catálogo e configurações permanecem 100% sob titularidade e controle da <strong>Bike 21</strong>, com acompanhamento técnico na virada para produção.</p>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <h3>Pronta para Colocar a Loja no Ar?</h3>
+            <p>Clique abaixo para aprovar a proposta e iniciar a implantação da Bike 21 ainda hoje.</p>
+            <div class="footer-actions">
+                <button class="btn btn-primary" id="footer-accept-btn">APROVAR PROPOSTA</button>
+                <button class="btn btn-outline" id="print-footer-btn">Salvar PDF</button>
+            </div>
+            <div class="credits">
+                // 2026 Bike 21 • Proposta Comercial & Operacional.
+            </div>
+        </footer>
+    </div>
+
+    <!-- Mobile Floating Dock -->
+    <div class="mobile-dock aggressive-shadow" id="mobile-dock">
+        <a href="#escopo" class="dock-btn" title="Frentes">Escopo</a>
+        <a href="#complexidade" class="dock-btn" title="Riscos">Risco</a>
+        <a href="#operacoes" class="dock-btn" title="Fluxo">Fluxo</a>
+        <a href="#tecnologias" class="dock-btn" title="Ferramentas">Ferram</a>
+        <a href="#cronograma" class="dock-btn" title="Prazo">Prazo</a>
+        <a href="#investimento" class="dock-btn" title="Investimento">Orçam</a>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        const WHATSAPP_NUMBER = "5521982188560";
+        const approveAvistaBtn = document.getElementById('btn-approve-avista');
+        const approveCartaoBtn = document.getElementById('btn-approve-cartao');
+        const acceptBtn = document.getElementById('footer-accept-btn');
+        const toggleAllBtn = document.getElementById('toggle-all-btn');
+        const printTopBtn = document.getElementById('print-top-btn');
+        const printFooterBtn = document.getElementById('print-footer-btn');
+        const allDetails = Array.from(document.querySelectorAll('details'));
+
+        function sendWhatsapp(opcaoTexto) {
+            const complemento = opcaoTexto ? ` na opção ${opcaoTexto}` : '';
+            const message = `Olá, Jônathas! Aprovamos a proposta de Implantação Operacional, Integrações e Catálogo da Bike 21${complemento}. Quais são os próximos passos para começarmos hoje?`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        if (approveAvistaBtn) approveAvistaBtn.addEventListener('click', () => sendWhatsapp('À Vista no PIX (R$ 2.480,00)'));
+        if (approveCartaoBtn) approveCartaoBtn.addEventListener('click', () => sendWhatsapp('Cartão de Crédito até 18x c/ juros (R$ 2.631,03)'));
+        if (acceptBtn) acceptBtn.addEventListener('click', () => sendWhatsapp(''));
+
+        function updateToggleAllLabel() {
+            if (!toggleAllBtn) return;
+            const anyClosed = allDetails.some(d => !d.open);
+            toggleAllBtn.textContent = anyClosed ? 'Expandir tudo' : 'Recolher tudo';
+        }
+
+        if (toggleAllBtn) {
+            toggleAllBtn.addEventListener('click', () => {
+                const shouldOpen = allDetails.some(d => !d.open);
+                allDetails.forEach(d => { d.open = shouldOpen; });
+                updateToggleAllLabel();
+            });
+        }
+        allDetails.forEach(d => d.addEventListener('toggle', updateToggleAllLabel));
+        updateToggleAllLabel();
+
+        // Expand everything automatically for PDF / Print, then restore on afterprint
+        let prePrintState = [];
+        function openAllForPrint() {
+            prePrintState = allDetails.map(d => d.open);
+            allDetails.forEach(d => { d.open = true; });
+        }
+        function restoreAfterPrint() {
+            if (prePrintState.length === allDetails.length) {
+                allDetails.forEach((d, idx) => { d.open = prePrintState[idx]; });
+                updateToggleAllLabel();
+            }
+        }
+        window.addEventListener('beforeprint', openAllForPrint);
+        window.addEventListener('afterprint', restoreAfterPrint);
+
+        function triggerPrint() {
+            openAllForPrint();
+            window.print();
+        }
+        if (printTopBtn) printTopBtn.addEventListener('click', triggerPrint);
+        if (printFooterBtn) printFooterBtn.addEventListener('click', triggerPrint);
+
+        const sections = document.querySelectorAll('section');
+        const dockBtns = document.querySelectorAll('.mobile-dock .dock-btn');
+        const mobileDock = document.getElementById('mobile-dock');
+
+        function removeAggressiveShadow() {
+            if (mobileDock) {
+                mobileDock.classList.remove('aggressive-shadow');
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 15) {
+                removeAggressiveShadow();
+            }
+        });
+
+        dockBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                removeAggressiveShadow();
+                const targetId = btn.getAttribute('href');
+                if (targetId && targetId.startsWith('#')) {
+                    const sec = document.querySelector(targetId);
+                    if (sec) {
+                        const secDetails = sec.querySelector('details.section-collapse');
+                        if (secDetails) secDetails.open = true;
+                    }
+                }
+            });
+        });
+
+        if ('IntersectionObserver' in window) {
+            const spyObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const activeId = entry.target.getAttribute('id');
+                        dockBtns.forEach(btn => {
+                            btn.classList.remove('active');
+                            if (btn.getAttribute('href') === `#${activeId}`) {
+                                btn.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, {
+                threshold: 0.2,
+                rootMargin: '-20% 0px -60% 0px'
+            });
+
+            sections.forEach(sec => spyObserver.observe(sec));
+        }
+    </script>
+</body>
+</html>
