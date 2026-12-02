@@ -464,6 +464,86 @@
         .scope-included-grid .calc-option {
             margin-bottom: 0;
         }
+        .plan-actions-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .pay-copy-box {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: rgba(9, 9, 11, 0.65);
+            padding: 0.6rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .pay-copy-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+        .pay-copy-label {
+            font-size: 0.66rem;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted-foreground);
+            font-weight: 600;
+        }
+        .pay-copy-meta {
+            font-size: 0.68rem;
+            color: #a1a1aa;
+        }
+        .pay-open-link {
+            font-size: 0.68rem;
+            color: #93c5fd;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .pay-open-link:hover {
+            text-decoration: underline;
+        }
+        .pay-copy-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            min-width: 0;
+        }
+        .pay-copy-val {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--foreground);
+            overflow-wrap: anywhere;
+            word-break: break-all;
+            min-width: 0;
+            flex: 1;
+        }
+        .btn-copy {
+            height: 1.75rem;
+            padding: 0 0.6rem;
+            border-radius: calc(var(--radius) - 2px);
+            border: 1px solid var(--border);
+            background: var(--muted);
+            color: var(--foreground);
+            font-size: 0.68rem;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .btn-copy:hover {
+            background: #3f3f46;
+        }
+        .btn-copy.is-copied {
+            border-color: rgba(34, 197, 94, 0.5);
+            background: rgba(34, 197, 94, 0.16);
+            color: #4ade80;
+        }
 
         @media (max-width: 768px) {
             .desktop-only { display: none !important; }
@@ -502,7 +582,12 @@
             .desktop-only { display: block !important; }
             .mobile-only { display: none !important; }
             .mobile-dock { display: none !important; }
-            .chevron-box, .summary-count-pill { display: none !important; }
+            .chevron-box, .summary-count-pill, .btn-copy, .pay-open-link { display: none !important; }
+            .pay-copy-box {
+                background: #fafafa !important;
+                border-color: #d4d4d8 !important;
+            }
+            .pay-copy-val, .pay-copy-meta { color: #18181b !important; }
             body { padding-bottom: 0 !important; }
             .benefit-card, .plan-card, .cond-item, .step-item, details.item-collapse {
                 background: #fafafa !important;
@@ -1033,7 +1118,19 @@
                         </div>
                     </div>
 
-                    <button class="btn btn-primary" style="width: 100%;" id="btn-approve-avista">APROVAR À VISTA (R$ 2.480)</button>
+                    <div class="plan-actions-stack">
+                        <button class="btn btn-primary" style="width: 100%;" id="btn-approve-avista">APROVAR À VISTA (R$ 2.480)</button>
+                        <div class="pay-copy-box">
+                            <div class="pay-copy-header">
+                                <span class="pay-copy-label">Chave PIX</span>
+                                <span class="pay-copy-meta">Jônathas Quintanilha • Nubank</span>
+                            </div>
+                            <div class="pay-copy-row">
+                                <code class="pay-copy-val" id="pix-key-val">centraldoscript@gmail.com</code>
+                                <button type="button" class="btn-copy" data-copy="centraldoscript@gmail.com" data-copied-text="Chave copiada!">Copiar chave</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Opção 2: Cartão até 18x -->
@@ -1058,7 +1155,19 @@
                         </div>
                     </div>
 
-                    <button class="btn btn-outline" style="width: 100%;" id="btn-approve-cartao">APROVAR NO CARTÃO (R$ 2.631,03)</button>
+                    <div class="plan-actions-stack">
+                        <button class="btn btn-outline" style="width: 100%;" id="btn-approve-cartao">APROVAR NO CARTÃO (R$ 2.631,03)</button>
+                        <div class="pay-copy-box">
+                            <div class="pay-copy-header">
+                                <span class="pay-copy-label">Link de pagamento</span>
+                                <a href="https://mpago.li/1PpLp82" target="_blank" rel="noopener noreferrer" class="pay-open-link">Abrir link ↗</a>
+                            </div>
+                            <div class="pay-copy-row">
+                                <code class="pay-copy-val" id="card-link-val">https://mpago.li/1PpLp82</code>
+                                <button type="button" class="btn-copy" data-copy="https://mpago.li/1PpLp82" data-copied-text="Link copiado!">Copiar link</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1180,6 +1289,42 @@
         if (approveAvistaBtn) approveAvistaBtn.addEventListener('click', () => sendWhatsapp('À Vista no PIX (R$ 2.480,00)'));
         if (approveCartaoBtn) approveCartaoBtn.addEventListener('click', () => sendWhatsapp('Cartão de Crédito até 18x c/ juros (R$ 2.631,03)'));
         if (acceptBtn) acceptBtn.addEventListener('click', () => sendWhatsapp(''));
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        document.querySelectorAll('.btn-copy').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const value = btn.getAttribute('data-copy') || '';
+                const copiedText = btn.getAttribute('data-copied-text') || 'Copiado!';
+                const origText = btn.textContent;
+                const done = () => {
+                    btn.textContent = copiedText;
+                    btn.classList.add('is-copied');
+                    setTimeout(() => {
+                        btn.textContent = origText;
+                        btn.classList.remove('is-copied');
+                    }, 2000);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(value).then(done).catch(() => {
+                        copyTextFallback(value);
+                        done();
+                    });
+                } else {
+                    copyTextFallback(value);
+                    done();
+                }
+            });
+        });
 
         function updateToggleAllLabel() {
             if (!toggleAllBtn) return;
